@@ -1,0 +1,511 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Agent Names · Benefits</title>
+<meta name="description" content="כותבים שם סוכן בעברית או אנגלית, מעצבים בתווי-יוניקוד אמיתיים, מוסיפים אימוג'י — ומעתיקים בקליק.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;600;700;800;900&family=Varela+Round&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@3.34.0/dist/tabler-icons.min.css">
+<style>
+  :root{
+    --canvas:#FFFBEB; --paper:#FFFFFF; --soft:#FEF3C7;
+    --ink:#0F172A; --anchor:#047857; --ui-green:#10B981; --depth:#064E3B;
+    --green-soft:#D1FAE5; --green-mint:#6EE7B7;
+    --sunshine:#FCD34D; --coral:#FB7185; --lavender:#A78BFA; --leaf:#84CC16; --sky:#38BDF8; --teal:#2DD4BF; --pink:#EC4899;
+    --gray-900:#1E293B; --gray-700:#334155; --gray-600:#475569; --gray-500:#64748B;
+    --uni:'Segoe UI Symbol','Noto Sans Symbols 2','Apple Symbols','Varela Round',system-ui,sans-serif;
+    --ease:cubic-bezier(.34,1.56,.64,1);
+  }
+  *,*::before,*::after{ box-sizing:border-box; }
+  html,body{ margin:0; padding:0; }
+  body{
+    font-family:'Varela Round', system-ui, sans-serif; font-size:16px; line-height:1.6; color:var(--gray-700);
+    background:var(--canvas); overflow-x:hidden; min-height:100vh;
+    background-image:
+      radial-gradient(circle at 12% 16%, rgba(56,189,248,.07) 0, transparent 220px),
+      radial-gradient(circle at 88% 12%, rgba(236,72,153,.06) 0, transparent 240px),
+      radial-gradient(circle at 50% 96%, rgba(251,191,36,.06) 0, transparent 260px);
+    background-attachment:fixed;
+    display:flex; flex-direction:column;
+  }
+  :is(a,button,input,[tabindex]):focus-visible{ outline:3px solid var(--anchor); outline-offset:2px; border-radius:10px; }
+  @media (prefers-reduced-motion: reduce){ *,*::before,*::after{ transition-duration:.01ms!important; animation-duration:.01ms!important; } }
+  ::-webkit-scrollbar{ width:12px; height:12px; }
+  ::-webkit-scrollbar-thumb{ background:var(--pink); border:3px solid var(--canvas); border-radius:6px; }
+
+  /* ---------- top bar (shared shell) ---------- */
+  .top{ position:sticky; top:0; z-index:50; background:rgba(255,255,255,.93); backdrop-filter:blur(10px);
+    border-bottom:3px solid var(--ink); padding:11px 22px; display:flex; align-items:center; gap:12px; }
+  .brand{ display:flex; align-items:center; gap:11px; }
+  .brand__logo{ width:40px; height:40px; flex:none; background:var(--anchor); display:grid; place-items:center;
+    border:2.5px solid var(--ink); border-radius:50%; box-shadow:3px 3px 0 0 var(--ink); transition:transform .2s var(--ease); }
+  .brand__logo:hover{ transform:rotate(-8deg) scale(1.05); }
+  .brand__logo svg{ width:20px; height:25px; color:var(--canvas); display:block; }
+  .brand__name{ font-family:'Rubik'; font-weight:900; font-size:18px; letter-spacing:-.5px; color:var(--ink); line-height:1; }
+  .brand__sub{ font-family:'JetBrains Mono',monospace; font-size:11px; color:var(--gray-600); font-weight:600; margin-top:3px; direction:ltr; }
+  .top__tag{ margin-inline-start:auto; display:inline-flex; align-items:center; gap:6px; background:var(--green-soft); color:var(--depth);
+    padding:6px 13px; border:2px solid var(--ink); border-radius:999px; font-family:'JetBrains Mono',monospace; font-size:11.5px; font-weight:700; }
+
+  /* ---------- page wrap ---------- */
+  .wrap{ flex:1; width:100%; max-width:640px; margin:0 auto; padding:clamp(22px,4vw,40px) 22px 30px; position:relative; }
+
+  /* decorative memphis shapes */
+  .deco{ position:absolute; pointer-events:none; z-index:0; border:3px solid var(--ink); }
+  .deco--1{ top:34px; left:-14px; width:64px; height:64px; background:var(--sky); border-radius:50%; }
+  .deco--2{ top:120px; right:-10px; width:48px; height:48px; background:var(--coral); transform:rotate(20deg); }
+  .deco--3{ bottom:90px; left:-8px; width:40px; height:40px; background:var(--sunshine); transform:rotate(12deg); border-radius:8px; }
+  @media (max-width:760px){ .deco{ display:none; } }
+
+  /* ---------- hero ---------- */
+  .hero{ text-align:center; margin-bottom:22px; position:relative; z-index:1; }
+  .hero__crumb{ display:inline-flex; align-items:center; gap:7px; background:var(--lavender); color:#fff;
+    padding:6px 15px; border:2.5px solid var(--ink); border-radius:999px; font-family:'JetBrains Mono',monospace;
+    font-size:12px; font-weight:700; box-shadow:3px 3px 0 0 var(--ink); margin-bottom:18px; }
+  .hero__title{ font-family:'Rubik'; font-weight:900; font-size:clamp(34px,7vw,52px); color:var(--depth);
+    margin:0 0 14px; line-height:1.04; letter-spacing:-1.5px; }
+  .hero__title strong{ background:var(--sunshine); color:var(--ink); padding:0 12px; border:3px solid var(--ink);
+    border-radius:13px; display:inline-block; box-shadow:5px 5px 0 0 var(--ink); transform:rotate(-1.5deg); }
+  .hero__deck{ font-size:17px; color:var(--gray-700); line-height:1.55; margin:0 auto; max-width:48ch; }
+
+  /* ---------- main card ---------- */
+  .card{ position:relative; z-index:1; background:var(--paper); border:3px solid var(--ink); border-radius:24px;
+    box-shadow:8px 8px 0 0 var(--ink); padding:clamp(20px,4vw,30px); display:flex; flex-direction:column; gap:24px; }
+
+  .field{ display:flex; flex-direction:column; gap:11px; }
+  .field[hidden]{ display:none; }   /* beat the flex display above */
+  .field__head{ display:flex; align-items:center; justify-content:space-between; gap:10px; flex-wrap:wrap; }
+  .label{ font-family:'JetBrains Mono',monospace; font-size:11px; font-weight:700; letter-spacing:1px; text-transform:uppercase;
+    color:var(--anchor); display:inline-flex; align-items:center; gap:7px; direction:ltr; }
+  .label i{ font-size:14px; }
+  .langchip{ display:inline-flex; align-items:center; gap:6px; background:var(--green-soft); color:var(--depth);
+    padding:4px 12px; border:2px solid var(--ink); border-radius:999px; font-family:'JetBrains Mono',monospace; font-size:11.5px; font-weight:700; }
+  .langchip b{ color:var(--anchor); }
+
+  #name{ width:100%; padding:15px 18px; border:2.5px solid var(--ink); border-radius:14px; background:var(--paper);
+    color:var(--ink); font-family:'Varela Round'; font-size:22px; font-weight:600; transition:background .15s,box-shadow .15s; box-shadow:3px 3px 0 0 var(--ink); }
+  #name::placeholder{ color:var(--gray-500); font-weight:500; }
+  #name:focus{ background:var(--green-soft); outline:none; box-shadow:4px 4px 0 0 var(--ink); }
+
+  /* chips */
+  .chips{ display:flex; flex-wrap:wrap; gap:9px; }
+  .chip-btn{ font-family:'Varela Round'; font-size:14.5px; font-weight:700; cursor:pointer; color:var(--ink);
+    background:var(--paper); border:2.5px solid var(--ink); border-radius:999px; padding:9px 16px;
+    box-shadow:3px 3px 0 0 var(--ink); transition:transform .12s var(--ease),box-shadow .12s,background .12s,color .12s;
+    display:inline-flex; align-items:center; gap:8px; }
+  .chip-btn:hover{ transform:translate(-1px,-1px); box-shadow:4px 4px 0 0 var(--ink); background:var(--soft); }
+  .chip-btn:active{ transform:translate(1px,1px); box-shadow:1px 1px 0 0 var(--ink); }
+  .chip-btn[aria-pressed="true"]{ background:var(--anchor); color:#fff; }
+  .chip-btn[aria-pressed="true"]:hover{ background:var(--depth); }
+  .chip-btn .sample{ font-family:var(--uni); font-size:16px; opacity:.95; }
+  .chip-btn .fr{ font-family:var(--uni); font-size:15px; min-width:34px; text-align:center; }
+
+  /* emoji row */
+  .emoji-row{ display:flex; align-items:center; gap:12px; flex-wrap:wrap; }
+  .picker-wrap{ position:relative; }
+  .emoji-btn{ font-family:'Varela Round'; font-weight:700; font-size:14.5px; cursor:pointer; color:var(--ink);
+    background:var(--paper); border:2.5px solid var(--ink); border-radius:14px; padding:7px 16px 7px 8px;
+    display:inline-flex; align-items:center; gap:10px; box-shadow:3px 3px 0 0 var(--ink);
+    transition:transform .12s var(--ease),box-shadow .12s,background .12s; }
+  .emoji-btn:hover{ transform:translate(-1px,-1px); box-shadow:4px 4px 0 0 var(--ink); background:var(--soft); }
+  .emoji-btn .glyph{ width:34px; height:34px; display:grid; place-items:center; font-size:24px; line-height:1;
+    background:var(--canvas); border:2px solid var(--ink); border-radius:9px; }
+  .emoji-btn .glyph.empty{ color:var(--anchor); font-size:22px; }
+  .emoji-clear{ font-family:'Varela Round'; font-size:13px; font-weight:700; cursor:pointer; color:var(--gray-600);
+    background:none; border:none; text-decoration:underline; text-underline-offset:3px; padding:4px; }
+  .emoji-clear:hover{ color:var(--coral); }
+
+  .seg{ display:inline-flex; background:var(--paper); border:2.5px solid var(--ink); border-radius:999px; padding:3px;
+    box-shadow:3px 3px 0 0 var(--ink); }
+  .seg button{ font-family:'Varela Round'; font-size:13.5px; font-weight:700; cursor:pointer; border:none; background:none;
+    color:var(--gray-600); border-radius:999px; padding:7px 15px; transition:background .12s,color .12s; }
+  .seg button[aria-pressed="true"]{ background:var(--anchor); color:#fff; }
+
+  /* emoji popover */
+  .picker-pop{ position:absolute; z-index:60; inset-inline-start:0; top:calc(100% + 12px); display:none;
+    border:3px solid var(--ink); border-radius:18px; overflow:hidden; box-shadow:6px 6px 0 0 var(--ink); }
+  .picker-pop.open{ display:block; }
+  emoji-picker{
+    --background:var(--paper);
+    --border-color:var(--ink);
+    --indicator-color:var(--anchor);
+    --button-active-background:var(--green-soft);
+    --button-hover-background:var(--soft);
+    --input-border-color:var(--ink);
+    --input-font-color:var(--ink);
+    --input-placeholder-color:var(--gray-500);
+    --input-background:var(--canvas);
+    --category-font-color:var(--anchor);
+    --outline-color:var(--anchor);
+    --num-columns:8;
+    width:min(92vw,348px); height:368px;
+  }
+
+  /* preview */
+  .preview{ background:var(--canvas); border:3px dashed var(--ink); border-radius:18px; padding:24px 18px;
+    min-height:92px; display:grid; place-items:center; text-align:center; }
+  .preview .out{ font-family:var(--uni); font-size:clamp(26px,7vw,38px); font-weight:700; color:var(--ink);
+    line-height:1.3; word-break:break-word; }
+  .preview .ph{ color:var(--gray-500); font-size:16px; font-weight:600; }
+
+  /* copy button (stamp) */
+  .copy{ font-family:'Varela Round'; font-size:18px; font-weight:800; cursor:pointer; width:100%;
+    background:var(--anchor); color:#fff; border:3px solid var(--ink); border-radius:999px; padding:16px 22px;
+    box-shadow:0 6px 0 0 var(--depth); transition:transform .12s var(--ease),box-shadow .12s,background .12s;
+    display:inline-flex; align-items:center; justify-content:center; gap:10px; }
+  .copy i{ font-size:22px; }
+  .copy:hover:not(:disabled){ transform:translateY(-2px); box-shadow:0 8px 0 0 var(--depth); }
+  .copy:active:not(:disabled){ transform:translateY(3px); box-shadow:0 2px 0 0 var(--depth); }
+  .copy:disabled{ opacity:.45; cursor:default; box-shadow:none; }
+  .copy.done{ background:var(--ui-green); }
+
+  /* footer */
+  .foot{ background:var(--ink); color:#cbd5e1; padding:22px 22px; text-align:center; font-family:'Varela Round'; font-size:13.5px; line-height:1.7; }
+  .foot a{ color:var(--green-mint); font-weight:700; text-decoration:none; border-bottom:2px solid rgba(110,231,183,.4); }
+  .foot a:hover{ border-bottom-color:var(--green-mint); }
+  .foot .orig{ display:block; margin-top:5px; font-family:'JetBrains Mono',monospace; font-size:11.5px; color:#94a3b8; }
+  .foot .orig a{ color:#cbd5e1; border-bottom-color:rgba(203,213,225,.3); }
+
+  /* confetti signature */
+  .confetti{ position:fixed; pointer-events:none; font-size:22px; opacity:0; z-index:9999; }
+  .confetti.go{ animation:burst 1.2s cubic-bezier(.16,1,.3,1) forwards; }
+  @keyframes burst{ 0%{ opacity:1; transform:translate(0,0) rotate(0) scale(.6);} 100%{ opacity:0; transform:translate(var(--dx),var(--dy)) rotate(var(--rot)) scale(1.2);} }
+
+  /* toast */
+  .toast{ position:fixed; bottom:24px; left:50%; transform:translateX(-50%) translateY(80px); background:var(--depth); color:#fff;
+    border:2.5px solid var(--ink); border-radius:14px; padding:13px 22px; font-family:'Varela Round'; font-weight:800; font-size:16px;
+    box-shadow:5px 5px 0 0 var(--ink); display:flex; align-items:center; gap:9px; z-index:200; opacity:0; transition:all .3s var(--ease); }
+  .toast.show{ transform:translateX(-50%) translateY(0); opacity:1; }
+  .toast i{ color:var(--green-mint); font-size:20px; }
+
+  .sr-only{ position:absolute; width:1px; height:1px; padding:0; margin:-1px; overflow:hidden; clip:rect(0,0,0,0); border:0; }
+</style>
+</head>
+<body>
+
+<!-- real Benefits logo (B) as a reusable symbol -->
+<svg xmlns="http://www.w3.org/2000/svg" style="position:absolute;width:0;height:0;overflow:hidden" aria-hidden="true">
+  <symbol id="logo-b" viewBox="824 453 2250 2991">
+    <path fill="currentColor" fill-rule="evenodd" d="M826.492 3236.77C825.424 3122.47 824.356 2449.49 824.356 1741.27L824 453 1531.56 453C2204.58 453 2241.97 453.356 2291.11 459.765 2399.72 474.008 2482.33 498.221 2570.64 542.018 2723.41 617.505 2837 715.78 2927.09 850.376 2960.56 900.582 3002.58 982.834 3022.88 1038.74 3040.69 1086.45 3058.13 1157.67 3065.97 1213.57 3074.16 1269.47 3075.23 1407.63 3068.1 1460.68 3041.75 1653.32 2948.1 1834.56 2806.02 1968.44L2765.78 2006.54 2787.5 2024.7C2937.77 2149.32 3036.77 2323.8 3066.32 2514.65 3075.23 2572.69 3075.23 2703.73 3066.32 2759.99 3030.71 2986.09 2906.44 3178.73 2714.15 3307.27 2618.36 3371.01 2506.54 3414.45 2383.69 3435.45 2348.79 3441.51 2298.94 3442.22 1587.47 3442.93L828.63 3444 826.492 3236.77ZM2375.15 3229.65C2591.65 3181.22 2762.58 3034.87 2835.57 2835.83 2900.03 2659.93 2876.88 2476.91 2769.34 2315.61 2684.24 2188.14 2552.48 2099.47 2390.81 2061.73L2356.98 2053.9 1783.67 2051.76 1210.36 2049.98 1209.29 1442.17 1208.58 833.996 1706.04 833.996C2245.88 833.996 2233.06 833.64 2308.56 853.581 2498 904.143 2632.6 1041.59 2676.4 1229.24 2685.66 1269.12 2689.22 1378.07 2682.81 1431.84 2671.77 1527.62 2637.23 1617.71 2585.95 1684.3 2573.13 1700.67 2569.93 1702.81 2558.53 1702.81 2551.41 1702.81 2540.02 1701.03 2533.25 1699.25 2510.46 1692.48 2439.6 1681.45 2382.98 1675.39L2326.72 1669.34 2326.72 1657.95C2326.72 1649.04 2329.21 1644.42 2338.47 1638.36 2413.25 1585.66 2464.88 1501.63 2479.84 1406.2 2485.18 1372.73 2482.69 1310.78 2474.85 1281.22 2442.45 1161.94 2357.7 1079.69 2232.71 1046.57 2203.86 1038.74 2203.15 1038.74 1808.6 1038.74L1413.34 1038.74 1412.27 1414.39C1411.56 1620.91 1412.27 1803.22 1413.34 1819.25L1415.83 1848.44 1895.13 1849.87C2318.88 1850.94 2379.06 1851.65 2410.4 1856.63 2458.12 1864.47 2505.48 1875.15 2538.24 1885.83L2565.66 1894.38 2594.86 1872.66C2635.81 1842.39 2703.82 1775.09 2734.8 1734.15 2781.8 1671.48 2810.29 1618.07 2836.29 1542.58 2882.94 1407.27 2882.58 1273.39 2835.22 1136.66 2775.4 964.319 2649.34 818.329 2490.52 736.433 2426.78 703.674 2393.66 690.5 2342.74 677.325 2251.22 653.824 2286.48 654.892 1628.06 653.468L1030.53 652.044 1030.53 1946.72 1030.53 3241.04 1681.47 3239.97 2332.06 3238.9 2375.15 3229.65Z"/>
+    <path fill="currentColor" fill-rule="evenodd" d="M1213 2646.36 1213 2226.07 1314.43 2226.07 1415.86 2226.07 1415.86 2544.85 1415.86 2863.62 1845.79 2863.62C2328.76 2863.62 2301.35 2865.05 2358.65 2836.55 2447.27 2792.74 2498.88 2697.29 2481.79 2608.96 2463.29 2511.37 2384.63 2440.84 2282.84 2430.51L2259.35 2428.02 2259.35 2326.51 2259.35 2225 2301.35 2227.14C2375.02 2230.7 2457.24 2257.41 2515.6 2297.3 2528.06 2305.85 2550.84 2324.73 2566.14 2339.33 2629.14 2399.53 2663.66 2462.21 2681.45 2548.41 2689.29 2587.23 2690.35 2688.39 2683.23 2724.71 2666.51 2810.91 2628.07 2882.5 2566.5 2942.34 2505.64 3001.46 2440.51 3036.73 2353.67 3057.03 2321.99 3064.51 2317.01 3064.51 1767.5 3065.58L1213 3067 1213 2646.36Z"/>
+  </symbol>
+</svg>
+
+<header class="top">
+  <div class="brand">
+    <span class="brand__logo"><svg aria-hidden="true"><use href="#logo-b"/></svg></span>
+    <div>
+      <div class="brand__name">Benefits</div>
+      <div class="brand__sub">// agent names</div>
+    </div>
+  </div>
+  <span class="top__tag"><i class="ti ti-sparkles"></i> כלי שמות</span>
+</header>
+
+<div class="wrap">
+  <span class="deco deco--1" aria-hidden="true"></span>
+  <span class="deco deco--2" aria-hidden="true"></span>
+  <span class="deco deco--3" aria-hidden="true"></span>
+
+  <section class="hero">
+    <span class="hero__crumb"><i class="ti ti-robot"></i> מחולל שמות לסוכנים</span>
+    <h1 class="hero__title">תנו לסוכן <strong>שם</strong></h1>
+    <p class="hero__deck">כותבים שם בעברית או באנגלית, מעצבים בתווי-יוניקוד אמיתיים, מוסיפים אימוג'י — ומעתיקים בקליק.</p>
+  </section>
+
+  <main class="card">
+
+    <!-- name -->
+    <div class="field">
+      <div class="field__head">
+        <span class="label"><i class="ti ti-cursor-text"></i> NAME</span>
+        <span class="langchip">שפה: <b id="langName">—</b></span>
+      </div>
+      <input id="name" type="text" autocomplete="off" spellcheck="false" placeholder="הקלידו שם סוכן…">
+    </div>
+
+    <!-- style (english) -->
+    <div class="field" id="styleField" hidden>
+      <span class="label"><i class="ti ti-typography"></i> STYLE · אנגלית</span>
+      <div class="chips" id="styleChips" role="group" aria-label="English styles"></div>
+    </div>
+
+    <!-- frame (hebrew) -->
+    <div class="field" id="frameField" hidden>
+      <span class="label"><i class="ti ti-frame"></i> FRAME · עברית</span>
+      <div class="chips" id="frameChips" role="group" aria-label="מסגרות לעברית"></div>
+    </div>
+
+    <!-- emoji -->
+    <div class="field">
+      <span class="label"><i class="ti ti-mood-smile"></i> EMOJI</span>
+      <div class="emoji-row">
+        <div class="picker-wrap">
+          <button class="emoji-btn" id="emojiBtn" type="button" aria-haspopup="dialog" aria-expanded="false">
+            <span class="glyph empty" id="emojiGlyph" aria-hidden="true">+</span>
+            <span id="emojiBtnLabel">בחרו אימוג'י</span>
+          </button>
+          <div class="picker-pop" id="pickerPop" role="dialog" aria-label="בורר אימוג'י">
+            <emoji-picker></emoji-picker>
+          </div>
+        </div>
+        <button class="emoji-clear" id="emojiClear" type="button" hidden>הסרה</button>
+        <div class="seg" id="posSeg" role="group" aria-label="מיקום האימוג'י">
+          <button type="button" data-pos="before" aria-pressed="true">לפני</button>
+          <button type="button" data-pos="after" aria-pressed="false">אחרי</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- preview -->
+    <div class="field">
+      <span class="label"><i class="ti ti-eye"></i> PREVIEW</span>
+      <div class="preview">
+        <div class="out" id="previewOut" dir="auto" hidden></div>
+        <div class="ph" id="previewPh">התוצאה תופיע כאן</div>
+      </div>
+    </div>
+
+    <button class="copy" id="copyBtn" type="button" disabled>
+      <i class="ti ti-copy" id="copyIcon"></i><span id="copyLabel">העתקה</span>
+    </button>
+
+  </main>
+</div>
+
+<footer class="foot">
+  first imagined and created by <a href="https://github.com/tp-dev-gal" target="_blank" rel="noopener">Gal Elbaz</a>
+  <span class="orig">inspired by the <a href="https://tp-dev-gal.github.io/bold-italic-text-generator/" target="_blank" rel="noopener">Bold Italic Text Generator</a> · original tool</span>
+</footer>
+
+<div class="toast" id="toast"><i class="ti ti-check"></i><span id="toastMsg"></span></div>
+
+<script type="module">
+import 'https://cdn.jsdelivr.net/npm/emoji-picker-element@1.29.1/index.js';
+
+"use strict";
+
+/* ---------- Unicode styling (English) — Mathematical Alphanumeric + Letterlike holes ---------- */
+const STYLES = [
+  { id:'bolditalic', label:'Bold Italic', U:0x1D468, L:0x1D482, D:null,   ex:{} },
+  { id:'bold',       label:'Bold',        U:0x1D400, L:0x1D41A, D:0x1D7CE, ex:{} },
+  { id:'italic',     label:'Italic',      U:0x1D434, L:0x1D44E, D:null,   ex:{ h:0x210E } },
+  { id:'script',     label:'Script',      U:0x1D49C, L:0x1D4B6, D:null,
+    ex:{ B:0x212C, E:0x2130, F:0x2131, H:0x210B, I:0x2110, L:0x2112, M:0x2133, R:0x211B,
+         e:0x212F, g:0x210A, o:0x2134 } },
+  { id:'mono',       label:'Mono',        U:0x1D670, L:0x1D68A, D:0x1D7F6, ex:{} },
+];
+const STYLE_BY_ID = Object.fromEntries(STYLES.map(s => [s.id, s]));
+
+function mapChar(ch, s){
+  if (s.ex[ch] != null) return String.fromCodePoint(s.ex[ch]);
+  const cp = ch.codePointAt(0);
+  if (ch >= 'A' && ch <= 'Z') return String.fromCodePoint(s.U + (cp - 65));
+  if (ch >= 'a' && ch <= 'z') return String.fromCodePoint(s.L + (cp - 97));
+  if (s.D != null && ch >= '0' && ch <= '9') return String.fromCodePoint(s.D + (cp - 48));
+  return ch;
+}
+function transform(str, styleId){
+  const s = STYLE_BY_ID[styleId] || STYLES[0];
+  let out = '';
+  for (const ch of str) out += mapChar(ch, s);
+  return out;
+}
+
+/* ---------- Frames (Hebrew) — real characters, copy-safe ---------- */
+const FRAMES = [
+  { id:'none',    label:'בלי מסגרת', l:'',  r:''  },
+  { id:'diamond', fr:'◆ ◆',  l:'◆', r:'◆' },
+  { id:'sparkle', fr:'✦ ✦',  l:'✦', r:'✦' },
+  { id:'star',    fr:'★ ★',  l:'★', r:'★' },
+  { id:'guille',  fr:'« »',  l:'«', r:'»' },
+  { id:'angle',   fr:'⟨ ⟩',  l:'⟨', r:'⟩' },
+  { id:'bullet',  fr:'• •',  l:'•', r:'•' },
+];
+const FRAME_BY_ID = Object.fromEntries(FRAMES.map(f => [f.id, f]));
+function applyFrame(str, frameId){
+  const f = FRAME_BY_ID[frameId] || FRAMES[0];
+  if (!f.l && !f.r) return str;
+  return `${f.l} ${str} ${f.r}`;
+}
+
+/* ---------- language detection ---------- */
+const HE_RE = /[֐-׿יִ-ﭏ]/;
+function detectLang(str){ return HE_RE.test(str) ? 'he' : 'en'; }
+
+/* ---------- state ---------- */
+const state = { name:'', lang:'en', style:'bolditalic', frame:'none', emoji:'', pos:'before' };
+
+const $ = (id) => document.getElementById(id);
+const els = {
+  name:$('name'), langName:$('langName'),
+  styleField:$('styleField'), styleChips:$('styleChips'),
+  frameField:$('frameField'), frameChips:$('frameChips'),
+  emojiBtn:$('emojiBtn'), emojiGlyph:$('emojiGlyph'), emojiBtnLabel:$('emojiBtnLabel'),
+  emojiClear:$('emojiClear'), pickerPop:$('pickerPop'), picker:document.querySelector('emoji-picker'),
+  posSeg:$('posSeg'), previewOut:$('previewOut'), previewPh:$('previewPh'),
+  copyBtn:$('copyBtn'), copyLabel:$('copyLabel'), copyIcon:$('copyIcon'),
+  toast:$('toast'), toastMsg:$('toastMsg'),
+};
+
+/* ---------- chip UIs ---------- */
+function buildStyleChips(){
+  els.styleChips.innerHTML = '';
+  for (const s of STYLES){
+    const b = document.createElement('button');
+    b.type='button'; b.className='chip-btn'; b.dataset.style=s.id;
+    b.setAttribute('aria-pressed', String(s.id===state.style));
+    b.innerHTML = `${s.label} <span class="sample">${transform('Ag', s.id)}</span>`;
+    b.addEventListener('click', ()=>{ state.style=s.id; syncChips(); render(); });
+    els.styleChips.appendChild(b);
+  }
+}
+function buildFrameChips(){
+  els.frameChips.innerHTML = '';
+  for (const f of FRAMES){
+    const b = document.createElement('button');
+    b.type='button'; b.className='chip-btn'; b.dataset.frame=f.id;
+    b.setAttribute('aria-pressed', String(f.id===state.frame));
+    b.innerHTML = f.fr ? `<span class="fr">${f.fr}</span>` : f.label;
+    b.addEventListener('click', ()=>{ state.frame=f.id; syncChips(); render(); });
+    els.frameChips.appendChild(b);
+  }
+}
+function syncChips(){
+  els.styleChips.querySelectorAll('.chip-btn').forEach(c=>c.setAttribute('aria-pressed', String(c.dataset.style===state.style)));
+  els.frameChips.querySelectorAll('.chip-btn').forEach(c=>c.setAttribute('aria-pressed', String(c.dataset.frame===state.frame)));
+}
+
+/* ---------- output ---------- */
+function styledName(){
+  if (!state.name) return '';
+  return state.lang==='he' ? applyFrame(state.name, state.frame) : transform(state.name, state.style);
+}
+function output(){
+  const sn = styledName();
+  if (!state.emoji) return sn;
+  if (!sn) return state.emoji;
+  return state.pos==='before' ? `${state.emoji} ${sn}` : `${sn} ${state.emoji}`;
+}
+
+/* ---------- render ---------- */
+function render(){
+  const lang = detectLang(state.name);
+  state.lang = lang;
+  els.langName.textContent = state.name ? (lang==='he' ? 'עברית' : 'English') : '—';
+  els.styleField.hidden = (lang==='he');
+  els.frameField.hidden = (lang!=='he');
+  els.name.dir = state.name ? (lang==='he' ? 'rtl' : 'ltr') : 'rtl';
+
+  const out = output();
+  els.previewOut.textContent = out;
+  els.previewOut.dir = lang==='he' ? 'rtl' : 'ltr';
+  els.previewOut.hidden = !out;
+  els.previewPh.hidden = !!out;
+  els.copyBtn.disabled = !out;
+  resetCopyLabel();
+}
+
+/* ---------- emoji picker ---------- */
+function openPicker(open){
+  els.pickerPop.classList.toggle('open', open);
+  els.emojiBtn.setAttribute('aria-expanded', String(open));
+}
+els.emojiBtn.addEventListener('click', (e)=>{ e.stopPropagation(); openPicker(!els.pickerPop.classList.contains('open')); });
+els.picker.addEventListener('emoji-click', (ev)=>{
+  state.emoji = ev.detail.unicode;
+  els.emojiGlyph.textContent = state.emoji;
+  els.emojiGlyph.classList.remove('empty');
+  els.emojiBtnLabel.textContent = 'החלפה';
+  els.emojiClear.hidden = false;
+  openPicker(false);
+  render();
+});
+els.emojiClear.addEventListener('click', ()=>{
+  state.emoji = '';
+  els.emojiGlyph.textContent = '+';
+  els.emojiGlyph.classList.add('empty');
+  els.emojiBtnLabel.textContent = 'בחרו אימוג\'י';
+  els.emojiClear.hidden = true;
+  render();
+});
+document.addEventListener('click', (e)=>{
+  if (!els.pickerPop.contains(e.target) && !els.emojiBtn.contains(e.target)) openPicker(false);
+});
+document.addEventListener('keydown', (e)=>{ if (e.key==='Escape') openPicker(false); });
+
+/* ---------- placement ---------- */
+els.posSeg.addEventListener('click', (e)=>{
+  const b = e.target.closest('button[data-pos]'); if (!b) return;
+  state.pos = b.dataset.pos;
+  els.posSeg.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed', String(x===b)));
+  render();
+});
+
+/* ---------- name input ---------- */
+els.name.addEventListener('input', ()=>{ state.name = els.name.value; render(); });
+
+/* ---------- toast + confetti ---------- */
+let toastTimer = null;
+function showToast(msg){ els.toastMsg.textContent = msg; els.toast.classList.add('show'); clearTimeout(toastTimer); toastTimer = setTimeout(()=>els.toast.classList.remove('show'), 2200); }
+const SHAPES = ['●','◆','▲','■','★','✦'];
+const COLORS = ['#047857','#10B981','#FCD34D','#38BDF8','#EC4899','#A78BFA','#2DD4BF','#FB7185'];
+function confettiBurst(el){
+  const r = el.getBoundingClientRect();
+  const cx = r.left + r.width/2, cy = r.top + r.height/2;
+  for (let i=0;i<20;i++){
+    const p = document.createElement('span');
+    p.className='confetti'; p.textContent = SHAPES[i % SHAPES.length];
+    p.style.color = COLORS[i % COLORS.length];
+    const ang = (Math.PI*2*i)/20 + (i*0.13);
+    const dist = 110 + (i%5)*26;
+    p.style.setProperty('--dx', Math.cos(ang)*dist + 'px');
+    p.style.setProperty('--dy', Math.sin(ang)*dist - 40 + 'px');
+    p.style.setProperty('--rot', ((i*47)%720 - 360) + 'deg');
+    p.style.left = cx+'px'; p.style.top = cy+'px';
+    document.body.appendChild(p);
+    requestAnimationFrame(()=>p.classList.add('go'));
+    setTimeout(()=>p.remove(), 1300);
+  }
+}
+
+/* ---------- copy ---------- */
+let copyTimer = null;
+function resetCopyLabel(){
+  if (copyTimer) return;
+  els.copyBtn.classList.remove('done');
+  els.copyLabel.textContent = 'העתקה';
+  els.copyIcon.className = 'ti ti-copy';
+}
+async function doCopy(){
+  const text = output(); if (!text) return;
+  let ok = false;
+  try { await navigator.clipboard.writeText(text); ok = true; }
+  catch(_){
+    try { const ta=document.createElement('textarea'); ta.value=text; ta.style.position='fixed'; ta.style.opacity='0';
+      document.body.appendChild(ta); ta.select(); ok=document.execCommand('copy'); ta.remove(); } catch(e){ ok=false; }
+  }
+  if (ok){
+    els.copyBtn.classList.add('done');
+    els.copyLabel.textContent = 'הועתק!';
+    els.copyIcon.className = 'ti ti-check';
+    confettiBurst(els.copyBtn);
+    showToast('הועתק ללוח · הדביקו לשם הסוכן');
+  } else {
+    els.copyLabel.textContent = 'נסו שוב';
+  }
+  clearTimeout(copyTimer);
+  copyTimer = setTimeout(()=>{ copyTimer=null; resetCopyLabel(); }, 1800);
+}
+els.copyBtn.addEventListener('click', doCopy);
+
+/* ---------- init ---------- */
+buildStyleChips();
+buildFrameChips();
+render();
+els.name.focus();
+</script>
+</body>
+</html>
